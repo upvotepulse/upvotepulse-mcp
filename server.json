@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.upvotepulse/upvotepulse-mcp",
+  "title": "UpvotePulse",
+  "description": "Read-only Reddit public data MCP: subreddit posts, search, comments, profiles, and monitors.",
+  "version": "0.1.0",
+  "websiteUrl": "https://upvotepulse.com/mcp/",
+  "repository": {
+    "url": "https://github.com/upvotepulse/upvotepulse-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://upvotepulse.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer up_... API key from https://upvotepulse.com/sign-up",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

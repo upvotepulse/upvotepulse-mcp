@@ -1,0 +1,51 @@
+name: Publish MCP Registry metadata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: mcp-registry-publication
+
+jobs:
+  publish:
+    if: github.repository == 'upvotepulse/upvotepulse-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check live MCP server card parity
+        run: node scripts/check-parity.mjs
+
+      - name: Check existing registry version
+        id: check
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' server.json)
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.upvotepulse%2Fupvotepulse-mcp/versions/$version"
+          status=$(curl -sS --retry 2 -o record.json -w '%{http_code}' "$url")
+          case "$status" in
+            200) jq -e --arg version "$version" '.server.name == "io.github.upvotepulse/upvotepulse-mcp" and .server.version == $version' record.json ;;
+            404) echo 'publish=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo "Registry returned HTTP $status" >&2; exit 1 ;;
+          esac
+
+      - name: Verify publisher binary and publish server.json
+        if: steps.check.outputs.publish == 'true'
+        env:
+          PUBLISHER_VERSION: v1.8.37
+          PUBLISHER_SHA256: b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4
+        run: |
+          set -euo pipefail
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 2 -o publisher.tar.gz "$url"
+          echo "$PUBLISHER_SHA256  publisher.tar.gz" | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

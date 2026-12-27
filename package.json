@@ -1,0 +1,53 @@
+{
+  "name": "upvotepulse-mcp",
+  "version": "0.1.0",
+  "description": "Hosted Streamable HTTP MCP proxy, stdio CLI, and agent skills for UpvotePulse: read-only Reddit posts, comments, search, profiles, and monitor events.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "reddit",
+    "reddit-api",
+    "reddit-rss",
+    "reddit-mcp",
+    "reddit-monitoring",
+    "agent-skills",
+    "claude"
+  ],
+  "homepage": "https://upvotepulse.com/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/upvotepulse/upvotepulse-mcp.git"
+  },
+  "bugs": "https://github.com/upvotepulse/upvotepulse-mcp/issues",
+  "license": "MIT",
+  "mcpName": "io.github.upvotepulse/upvotepulse-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "UpvotePulse (https://upvotepulse.com/)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "upvotepulse-mcp": "dist/bin/upvotepulse-mcp.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "parity": "node scripts/check-parity.mjs",
+    "prepublishOnly": "npm run build && npm run parity"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.2"
+  }
+}
