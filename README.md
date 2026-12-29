@@ -1,5 +1,7 @@
 # upvotepulse-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-upvotepulse-upvotepulse-mcp-a2d46f7c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-upvotepulse-upvotepulse-mcp-a2d46f7c)
+
 Hosted Streamable HTTP MCP proxy, stdio CLI, and Agent Skills for [UpvotePulse](https://upvotepulse.com/) — strictly read-only Reddit public posts, nested comments, keyword search, author snapshots, and saved monitor events.
 
 ## Hosted Streamable HTTP (Recommended)
